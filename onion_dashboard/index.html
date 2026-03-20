@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OnionSafe - Smart Storage Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-leaf"></i>
+                <span>OnionSafe IoT</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active"><i class="fa-solid fa-house"></i> Dashboard</a>
+                <a href="#" class="nav-item"><i class="fa-solid fa-chart-line"></i> Analytics</a>
+                <a href="#" class="nav-item"><i class="fa-solid fa-bell"></i> Alerts</a>
+                <a href="#" class="nav-item"><i class="fa-solid fa-fan"></i> Controls</a>
+                <a href="#" class="nav-item"><i class="fa-solid fa-gear"></i> Settings</a>
+            </nav>
+            <div class="power-status">
+                <div class="status-icon"><i class="fa-solid fa-solar-panel"></i></div>
+                <div class="status-info">
+                    <h4>Power Source</h4>
+                    <p>Solar / Battery</p>
+                    <div class="battery-bar"><div class="battery-fill"></div></div>
+                    <small>87% Charged</small>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <div class="header-titles">
+                    <h1>Real-Time Storage Monitoring</h1>
+                    <p>Warehouse 1 - Main Storage Unit</p>
+                </div>
+                <div class="header-actions">
+                    <div class="status-badge pulse-safe" id="systemStatus">
+                        <i class="fa-solid fa-circle-check"></i> System Normal
+                    </div>
+                    <div class="profile">
+                        <img src="https://ui-avatars.com/api/?name=Farmer+Admin&background=10b981&color=fff" alt="User">
+                    </div>
+                </div>
+            </header>
+
+            <section class="cards-grid">
+                <!-- Temp Card -->
+                <div class="data-card" id="tempCard">
+                    <div class="card-header">
+                        <h3>Temperature</h3>
+                        <i class="fa-solid fa-temperature-half"></i>
+                    </div>
+                    <div class="card-value">
+                        <span id="tempValue">24.5</span><span class="unit">°C</span>
+                    </div>
+                    <p class="card-subtitle">Optimal: 20-30°C</p>
+                </div>
+
+                <!-- Humidity Card -->
+                <div class="data-card" id="humCard">
+                    <div class="card-header">
+                        <h3>Humidity</h3>
+                        <i class="fa-solid fa-droplet"></i>
+                    </div>
+                    <div class="card-value">
+                        <span id="humValue">65</span><span class="unit">%</span>
+                    </div>
+                    <p class="card-subtitle">Optimal: 60-70%</p>
+                </div>
+
+                <!-- Gas Card -->
+                <div class="data-card" id="gasCard">
+                    <div class="card-header">
+                        <h3>Spoilage Gas</h3>
+                        <i class="fa-solid fa-cloud"></i>
+                    </div>
+                    <div class="card-value">
+                        <span id="gasValue">120</span><span class="unit"> PPM</span>
+                    </div>
+                    <p class="card-subtitle">Optimal: < 300 PPM</p>
+                </div>
+
+                <!-- Fan Card -->
+                <div class="data-card fan-card" id="fanCard">
+                    <div class="card-header">
+                        <h3>Ventilation</h3>
+                        <i class="fa-solid fa-fan fan-icon" id="fanIcon"></i>
+                    </div>
+                    <div class="card-value">
+                        <span id="fanStatus">OFF</span>
+                    </div>
+                    <p class="card-subtitle" id="fanSub">Waiting for triggers</p>
+                </div>
+            </section>
+
+            <section class="charts-section">
+                <div class="chart-container glass-panel">
+                    <h3>Environment Trends</h3>
+                    <canvas id="envChart"></canvas>
+                </div>
+                <div class="chart-container glass-panel">
+                    <h3>Gas Concentration (MQ-135)</h3>
+                    <canvas id="gasChart"></canvas>
+                </div>
+            </section>
+
+            <section class="alerts-section glass-panel">
+                <h3>Recent System Alerts</h3>
+                <div class="table-responsive">
+                    <table class="alerts-table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Trigger Event</th>
+                                <th>Severity</th>
+                                <th>Action Taken</th>
+                            </tr>
+                        </thead>
+                        <tbody id="alertsBody">
+                            <tr>
+                                <td>10:45 AM</td>
+                                <td>Humidity drop detected (58%)</td>
+                                <td><span class="badge badge-info">Info</span></td>
+                                <td>Logged</td>
+                            </tr>
+                            <tr>
+                                <td>08:30 AM</td>
+                                <td>System boot sequence complete</td>
+                                <td><span class="badge badge-success">Normal</span></td>
+                                <td>Initialization</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
